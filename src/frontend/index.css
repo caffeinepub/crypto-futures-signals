@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ─── RICH DARK CRYPTO TERMINAL ─────────────────────────────
+       Background strata: 3 clearly distinct depth levels
+       Long (green): high chroma, vivid emerald — not olive
+       Short (red):  high chroma, vivid crimson — not burnt orange
+    ─────────────────────────────────────────────────────────── */
+
+    /* Surfaces — clear depth separation */
+    --background:        0.10 0.010 258;   /* deep navy-black base */
+    --card:              0.14 0.012 258;   /* card bg */
+    --card-foreground:   0.95 0.008 258;
+    --popover:           0.17 0.014 258;
+    --popover-foreground: 0.95 0.008 258;
+
+    /* Text */
+    --foreground:        0.95 0.008 258;   /* near-white with blue tint */
+    --muted:             0.17 0.012 258;
+    --muted-foreground:  0.52 0.012 258;   /* readable mid-gray */
+
+    /* Primary = signal green (nav, buttons) */
+    --primary:           0.76 0.22 145;
+    --primary-foreground: 0.08 0.01 258;
+
+    /* Secondary, accent, input */
+    --secondary:         0.18 0.014 258;
+    --secondary-foreground: 0.85 0.008 258;
+    --accent:            0.20 0.014 258;
+    --accent-foreground: 0.90 0.008 258;
+    --input:             0.19 0.013 258;
+    --ring:              0.76 0.22 145;
+
+    /* Borders — subtle but present */
+    --border:            0.24 0.018 258;
+
+    /* Semantic: destructive */
+    --destructive:       0.62 0.24 24;
+    --destructive-foreground: 0.97 0 0;
+
+    /* ─── SIGNAL COLORS — vivid, unmistakable ─── */
+    --long:              0.76 0.24 145;   /* vivid emerald green */
+    --long-fg:           0.08 0.01 145;
+    --short:             0.65 0.26 25;    /* vivid crimson red */
+    --short-fg:          0.97 0.005 25;
+    --warning:           0.84 0.19 72;    /* amber */
+
+    /* Surface strata — clearly stepped */
+    --surface:           0.10 0.010 258;  /* = background */
+    --surface-2:         0.155 0.013 258; /* card level */
+    --surface-3:         0.20 0.016 258;  /* inset / well */
+    --surface-4:         0.24 0.018 258;  /* hover / pressed */
+    --nav-bg:            0.11 0.012 258;  /* bottom nav */
+
+    /* Charts */
+    --chart-1: 0.76 0.24 145;
+    --chart-2: 0.65 0.26 25;
+    --chart-3: 0.84 0.19 72;
+    --chart-4: 0.65 0.18 220;
+    --chart-5: 0.72 0.15 295;
+
+    /* Sidebar */
+    --sidebar:                    0.12 0.012 258;
+    --sidebar-foreground:         0.95 0.008 258;
+    --sidebar-primary:            0.76 0.22 145;
+    --sidebar-primary-foreground: 0.08 0.01 258;
+    --sidebar-accent:             0.18 0.014 258;
+    --sidebar-accent-foreground:  0.90 0.008 258;
+    --sidebar-border:             0.24 0.018 258;
+    --sidebar-ring:               0.76 0.22 145;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Sora", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  .safe-top    { padding-top:    env(safe-area-inset-top, 0px); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+
+@layer utilities {
+  /* ─── Typography helpers ─── */
+  .font-mono-price {
+    font-family: "Geist Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* ─── Color utilities ─── */
+  .text-long    { color: oklch(var(--long)); }
+  .text-short   { color: oklch(var(--short)); }
+  .text-warning { color: oklch(var(--warning)); }
+
+  .bg-long  { background-color: oklch(var(--long)); }
+  .bg-short { background-color: oklch(var(--short)); }
+
+  .bg-long-subtle  { background-color: oklch(var(--long)  / 0.12); }
+  .bg-short-subtle { background-color: oklch(var(--short) / 0.12); }
+  .bg-long-dim     { background-color: oklch(var(--long)  / 0.07); }
+  .bg-short-dim    { background-color: oklch(var(--short) / 0.07); }
+
+  .border-long  { border-color: oklch(var(--long)  / 0.45); }
+  .border-short { border-color: oklch(var(--short) / 0.45); }
+
+  .bg-surface   { background-color: oklch(var(--surface)); }
+  .bg-surface-2 { background-color: oklch(var(--surface-2)); }
+  .bg-surface-3 { background-color: oklch(var(--surface-3)); }
+  .bg-surface-4 { background-color: oklch(var(--surface-4)); }
+
+  /* ─── Glow shadows ─── */
+  .glow-long  { box-shadow: 0 0 16px oklch(var(--long)  / 0.28); }
+  .glow-short { box-shadow: 0 0 16px oklch(var(--short) / 0.28); }
+
+  /* ─── Signal card glow border (active state) ─── */
+  .card-glow-long {
+    box-shadow:
+      0 0 0 1px oklch(var(--long) / 0.35),
+      0 4px 24px oklch(var(--long) / 0.12),
+      0 1px 3px rgba(0,0,0,0.5);
+  }
+  .card-glow-short {
+    box-shadow:
+      0 0 0 1px oklch(var(--short) / 0.35),
+      0 4px 24px oklch(var(--short) / 0.12),
+      0 1px 3px rgba(0,0,0,0.5);
+  }
+  .card-idle {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+
+  /* ─── Confidence bar gradient fills ─── */
+  .conf-bar-high {
+    background: linear-gradient(
+      90deg,
+      oklch(0.65 0.20 145),
+      oklch(0.80 0.26 145)
+    );
+  }
+  .conf-bar-mid {
+    background: linear-gradient(
+      90deg,
+      oklch(0.70 0.16 72),
+      oklch(0.88 0.20 72)
+    );
+  }
+  .conf-bar-low {
+    background: linear-gradient(
+      90deg,
+      oklch(0.55 0.20 25),
+      oklch(0.70 0.26 25)
+    );
+  }
+
+  /* Glowing leading-edge dot on confidence bar */
+  .conf-bar-dot::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.9;
+    box-shadow: 0 0 6px 2px currentColor;
+  }
+
+  /* ─── Animations ─── */
+  .active-pulse {
+    animation: activePulse 2s ease-in-out infinite;
+  }
+  @keyframes activePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  /* Subtle dot-grid background texture */
+  .grid-pattern {
+    background-image: radial-gradient(
+      circle,
+      oklch(var(--border) / 0.6) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+  }
+}
